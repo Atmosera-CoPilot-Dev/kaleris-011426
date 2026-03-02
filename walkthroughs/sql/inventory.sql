@@ -1,27 +1,28 @@
--- Script to design and implement the 'Inventory' database schema in Microsoft SQL Server 2019+, following best practices for structure, integrity, and automation.
-
 /*
+# Inventory Database Creation Instructions
 
-Requirements (concise design goals):
-1. Consistent naming & keys: singular tables, primary key id, foreign keys <table>_id, constraint names fk_<table>_<column>.
-2. Data integrity: enforce referential integrity; constrain lengths and use precise data types.
-3. Performance: efficient queries with appropriate types; nonclustered indexes on foreign key columns.
-4. Encapsulated logic: views, stored procedures, functions, triggers for reusable automation.
-5. Testability: seed representative sample data to validate schema and generated scripts.
+## Purpose
+The T-SQL`Inventory` database is designed to manage suppliers, categories, and products while enforcing referential integrity. It includes features such as auto-incrementing primary keys, timestamps for record creation and updates, and relationships between tables.
 
-Steps (instructional prompts for Copilot):
-1) If database Inventory exists, drop and recreate it; then USE it.
-2) Create table suppliers with an identity/int primary key id and columns for name (required, 50), optional address (255), city (required, 50), state (2, required).
-3) Create table categories linked to suppliers (supplier_id FK) with required short name (50), optional description (255).
-4) Create table products linked to categories (category_id FK) with required name (50) and price decimal(10,2).
-5) Insert sample seed data: suppliers first, then categories, then products (ensure FK order).
-6) Add nonclustered indexes on products.category_id and categories.supplier_id.
-7) Create view product_list joining products -> categories -> suppliers selecting ids and names per requirements.
-8) Stored procedure get_product_list simply SELECT * FROM product_list.
-9) Trigger on categories delete: when a category is deleted, set affected products.category_id to NULL or handle per chosen strategy (e.g., soft fail) — implement an update to NULL (requires category_id nullable) or cascade logic consistent with requirements.
-10) Scalar function fn_total_products_in_category(categoryId) returning INT count from products.
-11) Scalar function fn_total_products_for_supplier(supplierId) returning INT counting products through categories.
+Tip: Include in the context `specs.md` (in the same directory) to help Copilot better understand the requirements.
+
+## Steps to Create the Database
+1. **Database Setup**:
+   - Check if the `Inventory` database exists. If it does, drop it and create a new one.
+   - Set the default database to `Inventory`.
+
+2. **Table Creation**:
+   - Create a `suppliers` table with columns for supplier details.
+   - Create a `categories` table with a one-to-many relationship to `suppliers`.
+   - Create a `products` table with a one-to-many relationship to `categories`.
+
+3. **Data Population**:
+   - Populate the `suppliers`, `categories`, and `products` tables with sample data.
+
+4. **Additional Features**:
+   - Create a view named `product_list` to display product, category, and supplier details.
+   - Implement a stored procedure to retrieve the `product_list` view.
+   - Add a trigger to update the `products` table when a `categories` record is deleted.
+   - Define functions to calculate the total number of products in a category and those supplied by a supplier.
 */
-
-
 

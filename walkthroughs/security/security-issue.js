@@ -1,10 +1,6 @@
-/*
-This code has several issues that need to be addressed. Use Copilot to help you fix them.
-*/
-
 const mysql = require('mysql');
 
-class LoginManager {
+class VulnerableLoginManager {
     constructor(dbConfig) {
         this.connection = mysql.createConnection(dbConfig);
     }
@@ -46,5 +42,5 @@ const dbConfig = {
     database: 'testdb'
 };
 
-const loginManager = new LoginManager(dbConfig);
+const loginManager = new VulnerableLoginManager(dbConfig);
 loginManager.login('admin', 'password123');

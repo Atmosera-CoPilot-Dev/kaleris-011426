@@ -1,4 +1,4 @@
-Create a workflow file in the '.github/workflows/build_and_test.yml' using GitHub Actions.
+Create a workflow file in the '.github/workflows/node-ci.yml' using GitHub Actions.
 
 Set the workflow name to 'wf-build-and-test'.
 
