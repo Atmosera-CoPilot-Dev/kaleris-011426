@@ -32,6 +32,8 @@ https://www.linkedin.com/in/andrewscoppa/
 
 [Copilot Chat Cookbook](https://docs.github.com/en/copilot/copilot-chat-cookbook)
 
+[Concepts for GitHub Copilot agents](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/agents)
+
 
 
 
